@@ -1,0 +1,16 @@
+package com.wipro.tournamentservice.services;
+
+import java.util.List;
+
+import com.wipro.tournamentservice.entities.Tournament;
+
+public interface TournamentService {
+	
+	public Tournament addTournament(Tournament t);
+	public Tournament getTournament(Long id);
+	public List<Tournament> getAllTournament();
+	public Tournament  patchTournament(Long id,Tournament t);
+	public String deleteTournament(Long id);
+	
+
+}

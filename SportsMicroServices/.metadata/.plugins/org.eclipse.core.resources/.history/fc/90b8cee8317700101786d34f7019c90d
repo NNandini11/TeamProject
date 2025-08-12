@@ -1,0 +1,60 @@
+package com.wipro.teamservice.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import com.wipro.teamservice.entities.Team;
+import com.wipro.teamservice.repositories.TeamRepository;
+
+@Service
+public class TeamServiceImpl implements TeamService {
+	
+	@Autowired
+	private TeamRepository teamrepo;
+
+	@Override
+	public Team addTeam(Team team) {
+		return teamrepo.save(team);
+	}
+
+	@Override
+	public Team getTeam(Long id) {
+		return teamrepo.findById(id).orElseThrow(() ->new RuntimeException("Team With this id not Present "+id));
+	}
+
+	@Override
+	public Page<Team> getAllTeams(Pageable pageable) {
+		return teamrepo.findAll(pageable);
+	}
+
+	@Override
+	public Team updateTeam(Long id, Team team) {
+		Team exists=teamrepo.findById(id).orElseThrow(() ->new RuntimeException("Team With this id not Present "+id));
+		if(team.getTeamName()!=null) {
+			exists.setTeamName(team.getTeamName());
+		}
+		if(team.getCoachName()!=null) {
+			exists.setCoachName(team.getCoachName());
+		}
+		if(team.getCity()!=null) {
+			exists.setCity(team.getCity());
+		}
+		if(team.getHomeGround()!=null) {
+			exists.setHomeGround(team.getHomeGround());
+		}
+		return teamrepo.save(exists);
+	}
+
+	@Override
+	public String deleteTeam(Long id) {
+		if (!teamrepo.existsById(id)) {
+			teamrepo.findById(id).orElseThrow(() ->new RuntimeException("Team With this id not Present "+id));
+	    }
+		teamrepo.deleteById(id);
+		return "Team is Deleted Successfully";
+	}
+	}
+
+

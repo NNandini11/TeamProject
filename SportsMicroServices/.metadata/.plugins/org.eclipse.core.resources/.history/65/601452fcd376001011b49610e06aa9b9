@@ -1,0 +1,6 @@
+package com.wipro.tournamentservice.enums;
+
+public enum SportTypes {
+	
+
+}

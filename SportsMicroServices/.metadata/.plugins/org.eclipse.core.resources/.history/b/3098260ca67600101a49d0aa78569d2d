@@ -1,0 +1,5 @@
+package com.wipro.sports.entities;
+
+public class Player {
+
+}

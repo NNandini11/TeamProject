@@ -1,0 +1,9 @@
+package com.wipro.teamservice.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.wipro.teamservice.entities.Team;
+
+public interface TeamRepository extends JpaRepository<Team, Long> {
+
+}

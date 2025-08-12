@@ -1,0 +1,5 @@
+package com.wipro.playerservice.services;
+
+public class PlayerServiceImpl {
+
+}

@@ -1,0 +1,26 @@
+package com.wipro.teamservice.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.wipro.teamservice.entities.Team;
+import com.wipro.teamservice.services.TeamService;
+
+@RestController
+@RequestMapping("/teams")
+public class TeamController {
+	
+	
+	@Autowired
+	private TeamService teamserv;
+	
+	@PostMapping
+	public Team addingTeam(Team team) {
+		return teamserv.addTeam(team) ;
+		
+	}
+
+	
+}

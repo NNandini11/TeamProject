@@ -1,0 +1,5 @@
+package com.wipro.teamservice.dto;
+
+public class TournamentDto {
+
+}

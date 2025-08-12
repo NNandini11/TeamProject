@@ -1,0 +1,19 @@
+package com.wipro.teamservice.controller;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.wipro.teamservice.entities.Team;
+
+@RestController
+@RequestMapping("/teams")
+public class TeamController {
+	
+	
+	@postmaapping
+	public Team addingTeam(Team team) {
+		
+	}
+
+	
+}

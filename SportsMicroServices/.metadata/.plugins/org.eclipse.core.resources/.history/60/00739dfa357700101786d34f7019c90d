@@ -1,0 +1,9 @@
+package com.wipro.teamservice.openfeign;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient(name="tournament-service" path="tournaments")
+public interface TeamOpenFeign {
+	
+
+}

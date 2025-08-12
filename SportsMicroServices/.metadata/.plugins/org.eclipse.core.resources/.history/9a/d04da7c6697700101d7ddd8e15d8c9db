@@ -1,0 +1,26 @@
+package com.wipro.playerservice.dto;
+
+import com.wipro.playerservice.enums.PlayerStatus;
+import com.wipro.playerservice.enums.Role;
+import com.wipro.playerservice.enums.SportTypes;
+
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+public class TeamDto {
+	public class PlayerDetailsDto {
+	    private Long playerId;
+	    private String playerName;
+	    private String role;
+	    private String nationality;
+
+	    private Long teamId;
+	    private String teamName;
+
+	    private Long tournamentId;
+	    private String tournamentName;
+	    // getters & setters
+	}
+
+
+}

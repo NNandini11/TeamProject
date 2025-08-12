@@ -1,0 +1,22 @@
+package com.wipro.sports.entities;
+
+import java.time.LocalDateTime;
+
+public class Player {
+	private Long id;
+	private String name;
+	private int age;
+	private Gender gender;
+	private Sports sport;
+	private Long teamId;
+	private String position;
+	private String country;
+	private double playerRating;
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
+	
+
+	
+	
+
+}

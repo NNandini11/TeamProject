@@ -1,0 +1,25 @@
+package com.wipro.playerservice.dto;
+
+import com.wipro.playerservice.enums.PlayerStatus;
+import com.wipro.playerservice.enums.Role;
+import com.wipro.playerservice.enums.SportTypes;
+
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+public class TeamDto {
+	private String playerName;
+	private Integer age;
+	@Enumerated(EnumType.STRING)
+	private Role role;       
+
+	@Enumerated(EnumType.STRING)
+	private SportTypes sportType;  
+	
+	@Enumerated(EnumType.STRING)
+	private PlayerStatus playerStatus;  
+	
+	
+	private String nationality;
+
+}

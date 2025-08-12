@@ -1,0 +1,15 @@
+package com.wipro.teamservice.entities;
+
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+
+public class Team {
+	  @GeneratedValue(strategy = GenerationType.IDENTITY)
+	    private Long id;
+	    private String teamName;       
+	    private String city;       
+	    private String coachName;  
+	    private String homeGround;  
+	    private Long tournamentId; 
+
+}

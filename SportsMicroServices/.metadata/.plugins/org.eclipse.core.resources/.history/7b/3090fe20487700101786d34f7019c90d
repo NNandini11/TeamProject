@@ -1,0 +1,14 @@
+package com.wipro.playerservice.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.wipro.playerservice.entities.Player;
+import com.wipro.playerservice.enums.PlayerStatus;
+
+public interface PlayerRepository extends JpaRepository<Player, Long> {
+	
+	// Delete players by their PlayerStatus
+
+	  void deleteByPlayerStatus(PlayerStatus status);
+
+}

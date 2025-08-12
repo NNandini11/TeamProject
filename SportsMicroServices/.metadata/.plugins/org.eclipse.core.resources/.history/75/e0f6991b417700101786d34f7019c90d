@@ -1,0 +1,10 @@
+package com.wipro.playerservice.entities;
+
+public enum Sports {
+	CRICKET,
+    FOOTBALL,
+    KABADDI,
+    TENNIS,
+    HOCKEY
+
+}

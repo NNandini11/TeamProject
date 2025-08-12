@@ -1,0 +1,46 @@
+package com.wipro.tournamentservice.services;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import com.wipro.tournamentservice.entities.Tournament;
+import com.wipro.tournamentservice.repositories.TournamentRepository;
+
+@Service
+public class TournamentServiceImpl implements TournamentService{
+	
+	@Autowired
+	private TournamentRepository trepo;
+
+	@Override
+	public Tournament addTournament(Tournament t) {
+		return trepo.save(t);
+	}
+
+	@Override
+	public Tournament getTournament(Long id) {
+		return trepo.findById(id).orElseThrow(()-> RunTimeException("Tournament Not Found");
+	}
+
+	@Override
+	public Page<Tournament> getAllTournaments(Pageable pageable) {
+		return trepo.findAll(pageable) ;
+	}
+
+	@Override
+	public Tournament updateTournament(Long id, Tournament t) {
+		
+		return null;
+	}
+
+	@Override
+	public String deleteTournament(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

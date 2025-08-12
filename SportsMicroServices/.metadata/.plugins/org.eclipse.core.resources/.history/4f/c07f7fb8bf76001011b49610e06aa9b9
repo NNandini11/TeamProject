@@ -1,0 +1,45 @@
+package com.wipro.tournamentservice.services;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.wipro.tournamentservice.entities.Tournament;
+
+@Service
+public class TournamentServiceImpl implements TournamentService{
+	
+	@Autowired
+	private TournamentService tserv;
+
+	@Override
+	public Tournament addTournament(Tournament t) {
+		return tserv.save(t);
+	}
+
+	@Override
+	public Tournament getTournament(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Tournament> getAllTournament() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Tournament patchTournament(Long id, Tournament t) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String deleteTournament(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

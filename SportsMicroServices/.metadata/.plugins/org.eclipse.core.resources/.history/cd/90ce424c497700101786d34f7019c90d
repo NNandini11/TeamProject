@@ -1,0 +1,22 @@
+package com.wipro.playerservice.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.wipro.playerservice.entities.Player;
+import com.wipro.playerservice.services.PlayerService;
+
+@RestController
+public class PlayerController {
+	
+	 @Autowired
+	 private PlayerService pserv;
+	
+	public Player addPlayer( @RequestBody Player p) {
+		return pserv.addPlayer(p);
+		
+	}
+
+
+}

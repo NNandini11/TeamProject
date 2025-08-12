@@ -1,0 +1,14 @@
+package com.wipro.teamservice.services;
+
+import org.springframework.data.domain.Page;
+
+import com.wipro.teamservice.entities.Team;
+
+public interface TeamService {
+        public Team addTeam(Team team);
+        public Team getTeam(Long id);
+        public Page<Team> getAllTeams(Peagable)
+        
+	
+	
+}

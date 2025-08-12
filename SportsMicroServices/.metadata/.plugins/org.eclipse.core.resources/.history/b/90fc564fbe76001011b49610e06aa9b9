@@ -1,0 +1,5 @@
+package com.wipro.tournamentservice.controller;
+
+public class TournamentController {
+
+}

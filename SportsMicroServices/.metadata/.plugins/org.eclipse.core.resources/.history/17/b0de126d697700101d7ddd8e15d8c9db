@@ -1,0 +1,5 @@
+package com.wipro.playerservice.dto;
+
+public class TeamDto {
+
+}

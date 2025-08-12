@@ -1,0 +1,5 @@
+package com.wipro.tournamentservice.services;
+
+public interface TournamentService {
+
+}

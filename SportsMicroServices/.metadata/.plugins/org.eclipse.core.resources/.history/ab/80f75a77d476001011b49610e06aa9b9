@@ -1,0 +1,3 @@
+spring.application.name=TournamentService
+
+spring.datasource.url=http:jdbc://localhost:3306/Tournament_db

@@ -1,0 +1,30 @@
+package com.wipro.playerservice.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.wipro.playerservice.entities.Player;
+import com.wipro.playerservice.services.PlayerService;
+
+@RestController
+@RequestMapping("/players")
+public class PlayerController {
+	
+	 @Autowired
+	 private PlayerService pserv;
+	
+	 @PostMapping("/addPlayer")
+	public Player addingPlayer( @RequestBody Player p) {
+		return pserv.addPlayer(p);	
+	}
+	
+	public Player gettingPlayer(@PathVariable Long id) {
+		return pserv.
+	}
+
+
+}

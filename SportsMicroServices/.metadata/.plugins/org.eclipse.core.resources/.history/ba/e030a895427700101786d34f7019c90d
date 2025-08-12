@@ -1,0 +1,5 @@
+package com.wipro.playerservice.repositories;
+
+public interface PlayerRepository {
+
+}
