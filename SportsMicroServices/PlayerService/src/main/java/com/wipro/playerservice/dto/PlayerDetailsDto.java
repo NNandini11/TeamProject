@@ -16,7 +16,6 @@ public class PlayerDetailsDto {
     private SportTypes sportType;
     private PlayerStatus playerStatus;
     private String nationality;
-
     private String teamName;
     private String tournamentName;
 

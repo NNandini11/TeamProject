@@ -5,15 +5,26 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import com.wipro.playerservice.dto.PlayerDetailsDto;
+import com.wipro.playerservice.dto.TeamDto;
+import com.wipro.playerservice.dto.TournamentDto;
 import com.wipro.playerservice.entities.Player;
 import com.wipro.playerservice.enums.PlayerStatus;
+import com.wipro.playerservice.openfeign.TeamOpenFeign;
+import com.wipro.playerservice.openfeign.TournamentOpenFeign;
 import com.wipro.playerservice.repositories.PlayerRepository;
 
 @Service
 public class PlayerServiceImpl implements PlayerService{
 	
 	@Autowired
-	PlayerRepository prepo;
+	private PlayerRepository prepo;
+	
+	@Autowired
+	private TeamOpenFeign teamfeign;
+	
+	@Autowired
+	private TournamentOpenFeign  tournamentfeign;
 	
 
 	@Override
@@ -62,6 +73,35 @@ public class PlayerServiceImpl implements PlayerService{
 	    }
 	    prepo.deleteByPlayerStatus(playerStatus);
 	    return count + " player(s) with status " + playerStatus + " deleted successfully";
+	}
+
+	@Override
+	public PlayerDetailsDto getPlayerInfo(Long id) {
+		
+		//First we are getting player id
+		   Player existedPlayer = prepo.findById(id)
+		           .orElseThrow(() -> new RuntimeException("Player Not found with id: " + id));
+		   
+	   //second we are getting Team service details through team openfeign and storing that details in Teamdto
+		   TeamDto teamdto=teamfeign.getTeamByName(existedPlayer.getTeamName());
+		   
+	  //third we are getting tournment service details through tournamentopenfeign and storing that details in TournamentDto
+		   TournamentDto tournamentdto=tournamentfeign.gettingTournament(existedPlayer.getTournamentId());
+		   
+		   
+	  // here we are setting details what we want
+		   PlayerDetailsDto details = new PlayerDetailsDto();
+		    details.setPlayerName(existedPlayer.getPlayerName());
+		    details.setAge(existedPlayer.getAge());
+		    details.setRole(existedPlayer.getRole());
+		    details.setSportType(existedPlayer.getSportType());
+		    details.setPlayerStatus(existedPlayer.getPlayerStatus());
+		    details.setNationality(existedPlayer.getNationality());
+		    details.setTeamName(teamdto.getTeamName());
+		    details.setTournamentName(tournamentdto.getTournamentName());
+
+		    return details;
+		
 	}
 
 

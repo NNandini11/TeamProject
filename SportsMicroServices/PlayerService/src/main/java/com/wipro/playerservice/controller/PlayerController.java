@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.wipro.playerservice.dto.PlayerDetailsDto;
 import com.wipro.playerservice.entities.Player;
 import com.wipro.playerservice.enums.PlayerStatus;
 import com.wipro.playerservice.services.PlayerService;
@@ -49,7 +50,11 @@ public class PlayerController {
 		return pserv.deletePlayer(playerStatus);
 		 
 	 }
-	
+	 @GetMapping("/playerInfo/{id}")
+	public PlayerDetailsDto gettingPlayerInfo(@PathVariable Long id) {
+		 return pserv.getPlayerInfo(id);
+		
+	}
 
 
 }

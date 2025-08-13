@@ -22,6 +22,8 @@ public class Player {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	private String playerName;
+	private Boolean isCaptain;
+
 	private Integer age;
 	@Enumerated(EnumType.STRING)
 	private Role role;       
@@ -34,7 +36,8 @@ public class Player {
 	
 	
 	private String nationality;
-	private Long teamId;       
+	private String teamName;         // To link player with team
+	private Long tournamentId;    
 
 	
 

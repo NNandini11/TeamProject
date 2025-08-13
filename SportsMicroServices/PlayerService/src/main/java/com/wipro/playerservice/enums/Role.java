@@ -3,7 +3,7 @@ package com.wipro.playerservice.enums;
 public enum Role {
 	
 	    // Cricket
-	    BATSMAN, BOWLER, ALL_ROUNDER, WICKET_KEEPER,
+	    BATSMAN, BOWLER, ALL_ROUNDER, WICKET_KEEPER,CAPTAIN,
 
 	    // Football
 	    GOALKEEPER, DEFENDER, MIDFIELDER, FORWARD,
